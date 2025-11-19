@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>realtest07 - Elite Frontend & UI/UX Portfolio</title>
+    <meta name="description" content="realtest07 - A top-class portfolio showcasing cutting-edge frontend development and UI/UX design.">
+
+    <!-- Google Fonts: Poppins for headings, Inter for body -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* Custom CSS to define font families and base styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            @apply text-gray-800;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            @apply font-bold;
+        }
+
+        /* Custom utility classes for scroll animations */
+        .animate-fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .animate-fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom styles for premium look */
+        .gradient-text {
+            background-image: linear-gradient(to right, #3B82F6, #8B5CF6); /* Tailwind blue-500 to purple-500 */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+
+        .gradient-bg-hero {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.85), rgba(139, 92, 246, 0.85)), url('https://source.unsplash.com/random/1920x1080?abstract,technology,blue') no-repeat center center / cover;
+            background-blend-mode: multiply;
+        }
+
+        /* Glassmorphism base style */
+        .glassmorphic-card {
+            @apply bg-white/10 backdrop-blur-lg border border-white/20 rounded-2xl shadow-xl p-6 transition duration-300 ease-in-out;
+        }
+        .glassmorphic-card:hover {
+            @apply bg-white/20 border-white/30 shadow-2xl scale-[1.02];
+        }
+    </style>
+
+    <!-- Tailwind CSS custom configuration for JIT mode -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#3B82F6', /* Tailwind blue-500 */
+                        'secondary-purple': '#8B5CF6', /* Tailwind purple-500 */
+                        'dark-blue': '#1e3a8a', /* Tailwind blue-900 */
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-lg shadow-lg py-4 transition-all duration-300 ease-in-out">
+        <div class="container mx-auto px-4 flex items-center justify-between">
+            <a href="#" class="text-3xl font-extrabold gradient-text">realtest07</a>
+            
+            <!-- Desktop Nav Links -->
+            <ul class="hidden md:flex space-x-8 text-lg font-medium">
+                <li><a href="#hero" class="hover:text-primary-blue transition duration-300 ease-in-out">Home</a></li>
+                <li><a href="#about" class="hover:text-primary-blue transition duration-300 ease-in-out">About</a></li>
+                <li><a href="#services" class="hover:text-primary-blue transition duration-300 ease-in-out">Services</a></li>
+                <li><a href="#portfolio" class="hover:text-primary-blue transition duration-300 ease-in-out">Portfolio</a></li>
+                <li><a href="#contact" class="hover:text-primary-blue transition duration-300 ease-in-out">Contact</a></li>
+            </ul>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-800 focus:outline-none">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu (hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/90 backdrop-blur-md pb-4">
+            <ul class="flex flex-col items-center space-y-4 text-xl py-4">
+                <li><a href="#hero" class="block hover:text-primary-blue transition duration-300 ease-in-out py-2">Home</a></li>
+                <li><a href="#about" class="block hover:text-primary-blue transition duration-300 ease-in-out py-2">About</a></li>
+                <li><a href="#services" class="block hover:text-primary-blue transition duration-300 ease-in-out py-2">Services</a></li>
+                <li><a href="#portfolio" class="block hover:text-primary-blue transition duration-300 ease-in-out py-2">Portfolio</a></li>
+                <li><a href="#contact" class="block hover:text-primary-blue transition duration-300 ease-in-out py-2">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative gradient-bg-hero min-h-screen flex items-center justify-center text-white text-center py-24 md:py-32 overflow-hidden">
+        <div class="relative z-10 max-w-4xl mx-auto px-6 animate-fade-in">
+            <h1 class="text-5xl md:text-7xl font-extrabold leading-tight mb-6 drop-shadow-lg">
+                Innovating the Future of <span class="gradient-text !text-white !bg-clip-text">Digital Experiences</span>
+            </h1>
+            <p class="text-xl md:text-2xl font-light mb-10 opacity-90 leading-relaxed">
+                As an Elite Senior Frontend Engineer & UI/UX Designer, I craft visually stunning and highly functional web solutions.
+            </p>
+            <a href="#portfolio" class="inline-block bg-gradient-to-r from-primary-blue to-secondary-purple text-white text-xl font-semibold px-10 py-5 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition duration-300 ease-in-out">
+                View My Work <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-4 bg-gradient-to-br from-white to-blue-50">
+        <div class="container mx-auto max-w-7xl">
+            <h2 class="text-5xl font-extrabold text-center mb-16 gradient-text animate-fade-in">About realtest07</h2>
+            <div class="flex flex-col md:flex-row items-center gap-12 animate-fade-in">
+                <div class="md:w-1/2 relative group">
+                    <img src="https://source.unsplash.com/random/800x600?developer,workspace,coding" alt="Developer at work" class="rounded-3xl shadow-2xl transform group-hover:scale-[1.01] transition duration-300 ease-in-out border-4 border-white/20">
+                    <div class="absolute inset-0 bg-blue-500/10 rounded-3xl opacity-0 group-hover:opacity-100 transition duration-300 ease-in-out"></div>
+                </div>
+                <div class="md:w-1/2 text-lg leading-relaxed glassmorphic-card !bg-white/40 !backdrop-blur-lg border border-white/30 !shadow-xl">
+                    <h3 class="text-4xl font-bold mb-6 text-gray-900">Crafting Digital Excellence</h3>
+                    <p class="mb-4 text-gray-700">
+                        With over a decade of experience, I specialize in bringing complex ideas to life through elegant and efficient frontend architecture. My passion lies in creating interfaces that are not only beautiful but also incredibly intuitive and accessible.
+                    </p>
+                    <p class="mb-4 text-gray-700">
+                        I believe in a holistic approach, blending pixel-perfect design with robust engineering. From conceptualization to deployment, every project is a testament to meticulous attention to detail and a commitment to user-centric design principles.
+                    </p>
+                    <p class="text-gray-700">
+                        Let's build something extraordinary together.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 px-4 bg-gradient-to-br from-blue-50 to-indigo-100">
+        <div class="container mx-auto max-w-7xl">
+            <h2 class="text-5xl font-extrabold text-center mb-16 gradient-text animate-fade-in">My Expertise</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 animate-fade-in">
+                <!-- Service Card 1 -->
+                <div class="glassmorphic-card text-center hover:shadow-2xl">
+                    <div class="text-6xl text-primary-blue mb-6">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <h3 class="text-3xl font-semibold mb-4 text-gray-900">Frontend Development</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        Building responsive, high-performance web applications using modern frameworks like React, Vue, and Angular with a focus on clean, maintainable code.
+                    </p>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="glassmorphic-card text-center hover:shadow-2xl">
+                    <div class="text-6xl text-secondary-purple mb-6">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3 class="text-3xl font-semibold mb-4 text-gray-900">UI/UX Design</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        Crafting intuitive and engaging user interfaces that delight users and achieve business goals, backed by research and iterative design.
+                    </p>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="glassmorphic-card text-center hover:shadow-2xl">
+                    <div class="text-6xl text-teal-500 mb-6">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="text-3xl font-semibold mb-4 text-gray-900">Responsive Design</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        Ensuring flawless user experiences across all devices and screen sizes, from mobile phones to large desktop monitors.
+                    </p>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div class="glassmorphic-card text-center hover:shadow-2xl">
+                    <div class="text-6xl text-indigo-500 mb-6">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3 class="text-3xl font-semibold mb-4 text-gray-900">Performance Optimization</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        Optimizing web applications for speed and efficiency, delivering fast loading times and smooth interactions.
+                    </p>
+                </div>
+
+                <!-- Service Card 5 -->
+                <div class="glassmorphic-card text-center hover:shadow-2xl">
+                    <div class="text-6xl text-red-500 mb-6">
+                        <i class="fas fa-bezier-curve"></i>
+                    </div>
+                    <h3 class="text-3xl font-semibold mb-4 text-gray-900">Interaction Design</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        Designing elegant animations and micro-interactions that enhance usability and provide delightful feedback.
+                    </p>
+                </div>
+
+                <!-- Service Card 6 -->
+                <div class="glassmorphic-card text-center hover:shadow-2xl">
+                    <div class="text-6xl text-yellow-500 mb-6">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="text-3xl font-semibold mb-4 text-gray-900">Technical Leadership</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        Mentoring teams, establishing best practices, and guiding projects from concept to successful launch with technical expertise.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-24 px-4 bg-gradient-to-br from-white to-blue-50">
+        <div class="container mx-auto max-w-7xl">
+            <h2 class="text-5xl font-extrabold text-center mb-16 gradient-text animate-fade-in">Featured Projects</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 animate-fade-in">
+                <!-- Project Card 1 -->
+                <div class="glassmorphic-card !bg-white/40 !backdrop-blur-lg !border-white/30 !shadow-xl hover:!shadow-2xl flex flex-col items-center text-center">
+                    <img src="https://source.unsplash.com/random/800x600?web-app,dashboard" alt="Project Dashboard" class="w-full h-56 object-cover rounded-xl mb-6 shadow-md border border-white/30">
+                    <h3 class="text-3xl font-semibold mb-3 text-gray-900">Enterprise Dashboard Redesign</h3>
+                    <p class="text-gray-700 leading-relaxed mb-6">
+                        Modernizing a complex enterprise dashboard for improved usability and data visualization.
+                    </p>
+                    <a href="#" class="inline-block bg-gradient-to-r from-blue-500 to-teal-500 text-white font-medium px-6 py-3 rounded-full hover:shadow-lg transform hover:scale-105 transition duration-300 ease-in-out">
+                        View Case Study <i class="fas fa-external-link-alt ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- Project Card 2 -->
+                <div class="glassmorphic-card !bg-white/40 !backdrop-blur-lg !border-white/30 !shadow-xl hover:!shadow-2xl flex flex-col items-center text-center">
+                    <img src="https://source.unsplash.com/random/800x600?ecommerce,website" alt="E-commerce Platform" class="w-full h-56 object-cover rounded-xl mb-6 shadow-md border border-white/30">
+                    <h3 class="text-3xl font-semibold mb-3 text-gray-900">Luxury E-commerce Platform</h3>
+                    <p class="text-gray-700 leading-relaxed mb-6">
+                        Developed a responsive and secure e-commerce site with a premium user experience.
+                    </p>
+                    <a href="#" class="inline-block bg-gradient-to-r from-blue-500 to-teal-500 text-white font-medium px-6 py-3 rounded-full hover:shadow-lg transform hover:scale-105 transition duration-300 ease-in-out">
+                        View Case Study <i class="fas fa-external-link-alt ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- Project Card 3 -->
+                <div class="glassmorphic-card !bg-white/40 !backdrop-blur-lg !border-white/30 !shadow-xl hover:!shadow-2xl flex flex-col items-center text-center">
+                    <img src="https://source.unsplash.com/random/800x600?mobile-app,ui-design" alt="Mobile App UI" class="w-full h-56 object-cover rounded-xl mb-6 shadow-md border border-white/30">
+                    <h3 class="text-3xl font-semibold mb-3 text-gray-900">Innovative Mobile App UI</h3>
+                    <p class="text-gray-700 leading-relaxed mb-6">
+                        Designed and implemented a cutting-edge UI for a productivity mobile application.
+                    </p>
+                    <a href="#" class="inline-block bg-gradient-to-r from-blue-500 to-teal-500 text-white font-medium px-6 py-3 rounded-full hover:shadow-lg transform hover:scale-105 transition duration-300 ease-in-out">
+                        View Case Study <i class="fas fa-external-link-alt ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- Project Card 4 -->
+                <div class="glassmorphic-card !bg-white/40 !backdrop-blur-lg !border-white/30 !shadow-xl hover:!shadow-2xl flex flex-col items-center text-center">
+                    <img src="https://source.unsplash.com/random/800x600?saas,product" alt="SaaS Platform" class="w-full h-56 object-cover rounded-xl mb-6 shadow-md border border-white/30">
+                    <h3 class="text-3xl font-semibold mb-3 text-gray-900">SaaS Platform Rebrand</h3>
+                    <p class="text-gray-700 leading-relaxed mb-6">
+                        Full frontend overhaul and UX research for a B2B SaaS platform, boosting user engagement.
+                    </p>
+                    <a href="#" class="inline-block bg-gradient-to-r from-blue-500 to-teal-500 text-white font-medium px-6 py-3 rounded-full hover:shadow-lg transform hover:scale-105 transition duration-300 ease-in-out">
+                        View Case Study <i class="fas fa-external-link-alt ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- Project Card 5 -->
+                <div class="glassmorphic-card !bg-white/40 !backdrop-blur-lg !border-white/30 !shadow-xl hover:!shadow-2xl flex flex-col items-center text-center">
+                    <img src="https://source.unsplash.com/random/800x600?blockchain,fintech" alt="Blockchain Interface" class="w-full h-56 object-cover rounded-xl mb-6 shadow-md border border-white/30">
+                    <h3 class="text-3xl font-semibold mb-3 text-gray-900">Fintech Blockchain Interface</h3>
+                    <p class="text-gray-700 leading-relaxed mb-6">
+                        Designed and built a secure, intuitive interface for a decentralized financial application.
+                    </p>
+                    <a href="#" class="inline-block bg-gradient-to-r from-blue-500 to-teal-500 text-white font-medium px-6 py-3 rounded-full hover:shadow-lg transform hover:scale-105 transition duration-300 ease-in-out">
+                        View Case Study <i class="fas fa-external-link-alt ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- Project Card 6 -->
+                <div class="glassmorphic-card !bg-white/40 !backdrop-blur-lg !border-white/30 !shadow-xl hover:!shadow-2xl flex flex-col items-center text-center">
+                    <img src="https://source.unsplash.com/random/800x600?health-tech,medical" alt="Health Tech Portal" class="w-full h-56 object-cover rounded-xl mb-6 shadow-md border border-white/30">
+                    <h3 class="text-3xl font-semibold mb-3 text-gray-900">Health-Tech Patient Portal</h3>
+                    <p class="text-gray-700 leading-relaxed mb-6">
+                        Created an accessible and user-friendly portal for patients to manage health records and appointments.
+                    </p>
+                    <a href="#" class="inline-block bg-gradient-to-r from-blue-500 to-teal-500 text-white font-medium px-6 py-3 rounded-full hover:shadow-lg transform hover:scale-105 transition duration-300 ease-in-out">
+                        View Case Study <i class="fas fa-external-link-alt ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action / Testimonial (Optional, for more content) -->
+    <section class="py-24 px-4 bg-gradient-to-br from-indigo-100 to-blue-200 text-center animate-fade-in">
+        <div class="container mx-auto max-w-4xl glassmorphic-card !bg-white/50 !backdrop-blur-lg !border-white/40 !shadow-2xl p-10">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-8 text-gray-900">Ready to Transform Your Digital Presence?</h2>
+            <p class="text-xl md:text-2xl text-gray-700 mb-10 leading-relaxed">
+                Let's collaborate on your next groundbreaking project. I bring vision, expertise, and a commitment to excellence to every challenge.
+            </p>
+            <a href="#contact" class="inline-block bg-gradient-to-r from-purple-600 to-indigo-700 text-white text-xl font-semibold px-10 py-5 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition duration-300 ease-in-out">
+                Get in Touch Today <i class="fas fa-paper-plane ml-2"></i>
+            </a>
+        </div>
+    </section>
+
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-4 bg-gradient-to-br from-blue-900 to-dark-blue text-white">
+        <div class="container mx-auto max-w-6xl">
+            <h2 class="text-5xl font-extrabold text-center mb-16 animate-fade-in">Connect With Me</h2>
+            <div class="flex flex-col md:flex-row gap-12 animate-fade-in">
+                <div class="md:w-1/2 glassmorphic-card !bg-white/15 !backdrop-blur-lg !border-white/20 !shadow-2xl">
+                    <h3 class="text-3xl font-semibold mb-6">Send a Message</h3>
+                    <form action="#" method="POST" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-lg font-medium mb-2 text-white/80">Name</label>
+                            <input type="text" id="name" name="name" class="w-full p-4 rounded-lg bg-white/10 border border-white/20 focus:outline-none focus:ring-2 focus:ring-primary-blue text-white placeholder-white/60 transition duration-300" placeholder="Your Name" required>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-lg font-medium mb-2 text-white/80">Email</label>
+                            <input type="email" id="email" name="email" class="w-full p-4 rounded-lg bg-white/10 border border-white/20 focus:outline-none focus:ring-2 focus:ring-primary-blue text-white placeholder-white/60 transition duration-300" placeholder="Your Email" required>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-lg font-medium mb-2 text-white/80">Message</label>
+                            <textarea id="message" name="message" rows="6" class="w-full p-4 rounded-lg bg-white/10 border border-white/20 focus:outline-none focus:ring-2 focus:ring-primary-blue text-white placeholder-white/60 transition duration-300" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-teal-500 to-primary-blue text-white text-xl font-semibold px-8 py-4 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition duration-300 ease-in-out">
+                            Send Message <i class="fas fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+                <div class="md:w-1/2 glassmorphic-card !bg-white/15 !backdrop-blur-lg !border-white/20 !shadow-2xl">
+                    <h3 class="text-3xl font-semibold mb-6">Contact Information</h3>
+                    <p class="text-lg mb-4 text-white/90"><i class="fas fa-envelope mr-3 text-primary-blue"></i> realtest07@example.com</p>
+                    <p class="text-lg mb-4 text-white/90"><i class="fas fa-phone mr-3 text-primary-blue"></i> +1 (123) 456-7890</p>
+                    <p class="text-lg mb-8 text-white/90"><i class="fas fa-map-marker-alt mr-3 text-primary-blue"></i> San Francisco, CA, USA</p>
+
+                    <h3 class="text-3xl font-semibold mb-6">Let's Connect</h3>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-white hover:text-primary-blue transform hover:scale-125 transition duration-300 text-4xl"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-white hover:text-primary-blue transform hover:scale-125 transition duration-300 text-4xl"><i class="fab fa-github"></i></a>
+                        <a href="#" class="text-white hover:text-primary-blue transform hover:scale-125 transition duration-300 text-4xl"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white hover:text-primary-blue transform hover:scale-125 transition duration-300 text-4xl"><i class="fab fa-dribbble"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 text-gray-400 py-12 px-4 text-center">
+        <div class="container mx-auto max-w-7xl">
+            <div class="flex flex-col md:flex-row items-center justify-between space-y-6 md:space-y-0">
+                <p class="text-lg">&copy; 2023 realtest07. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#hero" class="hover:text-primary-blue transition duration-300">Home</a>
+                    <a href="#about" class="hover:text-primary-blue transition duration-300">About</a>
+                    <a href="#services" class="hover:text-primary-blue transition duration-300">Services</a>
+                    <a href="#portfolio" class="hover:text-primary-blue transition duration-300">Portfolio</a>
+                    <a href="#contact" class="hover:text-primary-blue transition duration-300">Contact</a>
+                </div>
+                <div class="flex space-x-6 text-2xl">
+                    <a href="#" class="hover:text-primary-blue transition duration-300"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" class="hover:text-primary-blue transition duration-300"><i class="fab fa-github"></i></a>
+                    <a href="#" class="hover:text-primary-blue transition duration-300"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <p class="text-sm mt-8 opacity-75">Designed and Developed with <i class="fas fa-heart text-red-500"></i> by realtest07</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for interactivity -->
+    <script>
+        // Navbar toggle for mobile
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuButton.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+
+        // Close mobile menu when a link is clicked
+        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                    const icon = mobileMenuButton.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        });
+
+        // Scroll animations with Intersection Observer
+        const animateOnScrollElements = document.querySelectorAll('.animate-fade-in');
+
+        const observerOptions = {
+            root: null, // viewport
+            rootMargin: '0px',
+            threshold: 0.2 // Trigger when 20% of the item is visible
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    // Optional: Stop observing once it's visible if it only animates once
+                    observer.unobserve(entry.target); 
+                }
+            });
+        }, observerOptions);
+
+        animateOnScrollElements.forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for internal links with fixed header offset
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    const navbarHeight = document.querySelector('nav').offsetHeight;
+                    const elementPosition = targetElement.getBoundingClientRect().top + window.pageYOffset;
+                    const offsetPosition = elementPosition - navbarHeight - 20; // Added extra 20px for breathing room
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
